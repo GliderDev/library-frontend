@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Library Management Frontend
 
-## Getting Started
+This is a simple React-based frontend built with Next.js to connect to the Library Service API.
 
-First, run the development server:
+## Core Technology
+- **Next.js (App Router)**: The framework used to organize pages and routes.
+- **Axios**: Used for making HTTP requests to the Django backend.
+- **React Hooks**: `useState` and `useEffect` are used for managing data and lifecycle.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Project Structure
+- `src/app/`: Contains your pages.
+  - `page.js`: The home page (Book List).
+  - `login/page.js`: The login screen.
+- `src/lib/api.js`: The Axios configuration that adds the "Token" header automatically.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## How it works (For Beginners)
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### 1. The API Helper (`src/lib/api.js`)
+We use an "interceptor". Every time you call `api.get()` or `api.post()`, it checks if a token exists in your browser's `localStorage`. If it finds one, it adds `Authorization: Token <key>` to the request headers so Django knows who you are.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 2. Login Flow
+- User enters credentials.
+- Frontend sends them to Django's `/api/core/token/`.
+- Django returns a token string.
+- Frontend saves it in `localStorage.setItem('token', ...)`.
 
-## Learn More
+### 3. Displaying Books
+- The home page uses `useEffect` to trigger a fetch once the page loads.
+- It calls `api.get('/library/books/')`.
+- The data is saved in a React variable called `books` using `useState`.
 
-To learn more about Next.js, take a look at the following resources:
+## How to Run
+1. Navigate to this folder: `cd library-frontend`.
+2. Install dependencies: `npm install`.
+3. Start the project: `npm run dev`.
+4. Open your browser at [http://localhost:3000](http://localhost:3000).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Note:** Ensure your backend application is running on `http://127.0.0.1:8000` for the connection to work.
